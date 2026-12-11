@@ -1,0 +1,118 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:is(.dark *));
+
+/* ============================================================
+   Design tokens — "Midnight / Violet"
+   ============================================================ */
+:root {
+  --radius: 0.75rem;
+
+  --background: #fafaff;
+  --foreground: #17161f;
+  --card: #ffffff;
+  --card-foreground: #17161f;
+  --popover: #ffffff;
+  --popover-foreground: #17161f;
+  --primary: #6d4dff;
+  --primary-foreground: #ffffff;
+  --secondary: #f1f0fb;
+  --secondary-foreground: #2a2740;
+  --muted: #f3f3f8;
+  --muted-foreground: #6b6980;
+  --accent: #efeaff;
+  --accent-foreground: #4b2fd6;
+  --destructive: #e5484d;
+  --success: #2ca36a;
+  --warning: #d9892a;
+  --border: #e7e6f0;
+  --input: #e4e3ef;
+  --ring: #6d4dff;
+}
+
+.dark {
+  --background: #0a0912;
+  --foreground: #ecebf5;
+  --card: #121020;
+  --card-foreground: #ecebf5;
+  --popover: #15132447;
+  --popover-foreground: #ecebf5;
+  --primary: #8b7bff;
+  --primary-foreground: #0a0912;
+  --secondary: #1b1930;
+  --secondary-foreground: #d7d5ea;
+  --muted: #171528;
+  --muted-foreground: #9a97b6;
+  --accent: #241f44;
+  --accent-foreground: #cdc3ff;
+  --destructive: #ff6166;
+  --success: #3ddc97;
+  --warning: #f0a23b;
+  --border: #262238;
+  --input: #2a2640;
+  --ring: #8b7bff;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 0.25rem);
+  --radius-sm: calc(var(--radius) - 0.4rem);
+
+  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    margin: 0;
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: 'cv11', 'ss01';
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--primary) 30%, transparent);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Aurora backdrop used on the hero */
+.aurora {
+  background:
+    radial-gradient(60% 50% at 15% 0%, color-mix(in oklab, var(--primary) 26%, transparent), transparent 70%),
+    radial-gradient(45% 40% at 95% 10%, color-mix(in oklab, var(--warning) 20%, transparent), transparent 70%);
+}
