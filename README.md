@@ -11,15 +11,20 @@ accessibility, theming, and a production-grade data table.
 
 - **Tokenized theming** — light/dark built from CSS custom properties, mapped into
   Tailwind v4 via `@theme inline`; one class set, both themes, persisted.
-- **Composable components** — Button, Badge, Input, Switch, Tabs, Dialog, Card,
-  Table, Skeleton. Variants via `class-variance-authority`; `cn()` merges classes
-  with conflict resolution.
+- **Composable components** — Button, Badge, Input, Select, Switch, Tabs, Dialog,
+  Card, Table, Skeleton, Tooltip, Avatar, Separator, Dropdown menu. Variants via
+  `class-variance-authority`; `cn()` merges classes with conflict resolution.
+- **Command palette (⌘K)** — a cmdk-powered palette with a global shortcut for
+  navigation and quick actions.
+- **Toasts** — Sonner notifications wired to buttons and to the table's row
+  actions.
 - **Accessible by construction** — Radix primitives (focus trapping, keyboard
-  nav, ARIA) for Dialog, Tabs and Switch; visible focus rings throughout;
-  reduced-motion respected.
+  nav, ARIA) for Dialog, Tabs, Switch, Select, Tooltip and Dropdown; visible
+  focus rings throughout; reduced-motion respected.
 - **A real data table** — `@tanstack/react-table` with sorting, global search,
-  faceted status filter and pagination, fed by `@tanstack/react-query` (loading
-  skeletons, error + retry, success) against a simulated async source.
+  faceted status filter, per-row action menu and pagination, fed by
+  `@tanstack/react-query` (loading skeletons, error + retry, success) against a
+  simulated async source.
 
 ## Stack
 

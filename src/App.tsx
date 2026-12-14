@@ -63,6 +63,7 @@ export default function App() {
           </div>
           <div className="mx-auto max-w-5xl px-6 pb-16 pt-10">
             <Badge variant="outline" className="mb-4"><Sparkles /> Design System · v0.2</Badge>
+            {/* v0.2 adds command palette, toasts, row actions, tooltip, select, avatar */}
             <h1 className="max-w-2xl text-4xl font-bold leading-[1.1] tracking-tight sm:text-5xl">
               Componentes acessíveis,<br />com uma identidade própria.
             </h1>
