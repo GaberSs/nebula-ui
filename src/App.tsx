@@ -15,6 +15,10 @@ import { DataTable } from '@/features/members/DataTable';
 import { CommandPalette } from '@/features/command-palette/CommandPalette';
 import { useTheme } from '@/hooks/useTheme';
 
+/** Mac usa ⌘ (Command); demais sistemas usam Ctrl. */
+const IS_MAC = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+const MOD_KEY = IS_MAC ? '⌘' : 'Ctrl';
+
 function Section({ id, eyebrow, title, description, children }: { id: string; eyebrow: string; title: string; description: string; children: React.ReactNode }) {
   return (
     <section id={id} className="scroll-mt-8">
@@ -49,9 +53,9 @@ export default function App() {
                 <TooltipTrigger asChild>
                   <button
                     onClick={() => document.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', metaKey: true }))}
-                    className="hidden items-center gap-1.5 rounded-md border border-border bg-card px-2.5 py-1.5 text-xs text-muted-foreground transition-colors hover:text-foreground sm:inline-flex"
+                    className="hidden items-center gap-1 rounded-md border border-border bg-card px-2 py-1.5 font-mono text-xs text-muted-foreground transition-colors hover:text-foreground sm:inline-flex"
                   >
-                    <CommandIcon className="size-3.5" /> K
+                    {MOD_KEY}&nbsp;K
                   </button>
                 </TooltipTrigger>
                 <TooltipContent>Abrir paleta de comandos</TooltipContent>
@@ -74,7 +78,7 @@ export default function App() {
             <div className="mt-7 flex flex-wrap gap-3">
               <Button size="lg" asChild><a href="#data">Ver a data table</a></Button>
               <Button size="lg" variant="outline" onClick={() => document.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', metaKey: true }))}>
-                <CommandIcon /> Abrir ⌘K
+                <CommandIcon /> Abrir paleta <span className="font-mono text-muted-foreground">({MOD_KEY} K)</span>
               </Button>
             </div>
           </div>
@@ -192,7 +196,7 @@ export default function App() {
         <footer className="border-t border-border">
           <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-2 px-6 py-6 text-sm text-muted-foreground">
             <span>Nebula UI — React · TypeScript · Tailwind · Radix · TanStack</span>
-            <span>Pressione ⌘K / Ctrl+K</span>
+            <span className="font-mono">Pressione {MOD_KEY} K</span>
           </div>
         </footer>
       </div>
