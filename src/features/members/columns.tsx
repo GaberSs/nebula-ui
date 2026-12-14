@@ -1,5 +1,16 @@
 import { createColumnHelper } from '@tanstack/react-table';
+import { Copy, MoreHorizontal, Pencil, Trash2, UserX } from 'lucide-react';
+import { toast } from 'sonner';
 import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
 import type { Member, Status } from './data';
 
 const col = createColumnHelper<Member>();
@@ -60,5 +71,39 @@ export const columns = [
     header: () => <div className="text-right">Visto</div>,
     cell: (c) => <div className="text-right text-muted-foreground tabular-nums">{relative(c.getValue())}</div>,
     sortingFn: 'datetime',
+  }),
+  col.display({
+    id: 'actions',
+    header: () => <span className="sr-only">Ações</span>,
+    cell: (c) => {
+      const m = c.row.original;
+      return (
+        <div className="text-right">
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="ghost" size="icon" className="size-8" aria-label={`Ações para ${m.name}`}>
+                <MoreHorizontal />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              <DropdownMenuLabel>Ações</DropdownMenuLabel>
+              <DropdownMenuItem onSelect={() => toast('Editando', { description: m.name })}>
+                <Pencil /> Editar
+              </DropdownMenuItem>
+              <DropdownMenuItem onSelect={() => { void navigator.clipboard?.writeText(m.email); toast.success('E-mail copiado', { description: m.email }); }}>
+                <Copy /> Copiar e-mail
+              </DropdownMenuItem>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem onSelect={() => toast.warning('Integrante suspenso', { description: m.name })}>
+                <UserX /> Suspender
+              </DropdownMenuItem>
+              <DropdownMenuItem destructive onSelect={() => toast.error('Integrante removido', { description: m.name })}>
+                <Trash2 /> Remover
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </div>
+      );
+    },
   }),
 ];
