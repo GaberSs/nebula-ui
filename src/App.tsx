@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Bell, Command as CommandIcon, Info, Moon, Sparkles, Sun } from 'lucide-react';
 import { Toaster, toast } from 'sonner';
 import { Button } from '@/components/ui/button';
@@ -10,6 +11,11 @@ import { Dialog, DialogClose, DialogContent, DialogDescription, DialogHeader, Di
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Separator } from '@/components/ui/separator';
+import { NumberInput } from '@/components/ui/number-input';
+import { DatePicker } from '@/components/ui/date-picker';
+import { Calendar } from '@/components/ui/calendar';
+import { Label } from '@/components/ui/label';
+import { AreaTrend, BarCompare, ChartCard, DonutSplit } from '@/features/charts/charts';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { DataTable } from '@/features/members/DataTable';
 import { InviteForm } from '@/features/invite-form/InviteForm';
@@ -33,8 +39,22 @@ function Section({ id, eyebrow, title, description, children }: { id: string; ey
   );
 }
 
+const AREA_DATA = [
+  { m: 'Jul', v: 1200 }, { m: 'Ago', v: 1700 }, { m: 'Set', v: 1500 },
+  { m: 'Out', v: 2100 }, { m: 'Nov', v: 2600 }, { m: 'Dez', v: 3200 },
+];
+const BAR_DATA = [
+  { t: 'Admin', v: 8 }, { t: 'Editor', v: 21 }, { t: 'Viewer', v: 34 }, { t: 'Owner', v: 1 },
+];
+const DONUT_DATA = [
+  { name: 'Ativos', v: 38 }, { name: 'Convidados', v: 7 }, { name: 'Suspensos', v: 3 },
+];
+
 export default function App() {
   const { theme, toggle } = useTheme();
+  const [seats, setSeats] = useState(5);
+  const [date, setDate] = useState<Date | undefined>(new Date());
+  const [calDate, setCalDate] = useState<Date | undefined>(new Date());
 
   return (
     <TooltipProvider delayDuration={200}>
@@ -181,6 +201,64 @@ export default function App() {
                     ))}
                     <span className="grid size-9 place-items-center rounded-full bg-muted text-xs font-medium text-muted-foreground ring-2 ring-card">+12</span>
                   </div>
+                </CardContent>
+              </Card>
+            </div>
+          </Section>
+
+          {/* Charts */}
+          <Section id="graficos" eyebrow="Dados" title="Gráficos" description="Componentes de gráfico reutilizáveis (área, barras, donut) que herdam as cores do tema.">
+            <div className="grid gap-5 lg:grid-cols-2">
+              <ChartCard title="Receita recorrente" description="Últimos 6 meses (US$)">
+                <AreaTrend data={AREA_DATA} xKey="m" yKey="v" />
+              </ChartCard>
+              <ChartCard title="Integrantes por papel" description="Distribuição atual">
+                <BarCompare data={BAR_DATA} xKey="t" yKey="v" />
+              </ChartCard>
+              <ChartCard title="Status dos integrantes" description="Proporção da base">
+                <DonutSplit data={DONUT_DATA} nameKey="name" valueKey="v" />
+              </ChartCard>
+              <Card>
+                <CardHeader><CardTitle className="text-base">Por que reutilizável</CardTitle><CardDescription>Um dado, três formas.</CardDescription></CardHeader>
+                <CardContent className="text-sm text-muted-foreground">
+                  Cada gráfico recebe só <code className="rounded bg-muted px-1 py-0.5 text-xs">data</code> e as chaves dos eixos — as cores, a grade, os eixos e o tooltip
+                  já vêm do tema. Trocar o tema claro/escuro reestiliza todos sem mexer em nenhum deles.
+                </CardContent>
+              </Card>
+            </div>
+          </Section>
+
+          {/* Advanced inputs */}
+          <Section id="entradas" eyebrow="Entradas" title="Numérico, data e calendário" description="Controles reutilizáveis: input numérico com steppers, date picker e calendário inline.">
+            <div className="grid gap-5 md:grid-cols-2">
+              <Card>
+                <CardHeader><CardTitle className="text-base">Input numérico</CardTitle><CardDescription>Steppers, limites e sufixo.</CardDescription></CardHeader>
+                <CardContent className="flex flex-col gap-5">
+                  <div className="flex flex-col gap-1.5">
+                    <Label>Assentos no plano</Label>
+                    <NumberInput value={seats} onChange={setSeats} min={1} max={100} className="w-40" />
+                    <span className="text-xs text-muted-foreground">Entre 1 e 100 · atual: {seats}</span>
+                  </div>
+                  <Separator />
+                  <div className="flex flex-col gap-1.5">
+                    <Label>Meta de uso</Label>
+                    <NumberInput value={80} onChange={() => {}} min={0} max={100} step={5} suffix="%" className="w-40" />
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card>
+                <CardHeader><CardTitle className="text-base">Seletor de data</CardTitle><CardDescription>Popover + calendário, localizado em pt-BR.</CardDescription></CardHeader>
+                <CardContent className="flex flex-col gap-2">
+                  <Label>Data de início</Label>
+                  <DatePicker value={date} onChange={setDate} />
+                </CardContent>
+              </Card>
+
+              <Card className="md:col-span-2">
+                <CardHeader><CardTitle className="text-base">Calendário inline</CardTitle><CardDescription>O mesmo componente, embutido.</CardDescription></CardHeader>
+                <CardContent className="flex justify-center">
+                  <Calendar mode="single" selected={calDate} onSelect={setCalDate} />
                 </CardContent>
               </Card>
             </div>
