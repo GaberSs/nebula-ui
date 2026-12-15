@@ -157,10 +157,10 @@ export default function App() {
           {/* KPI cards */}
           <Section id="metricas" eyebrow="Visão geral" title="Métricas" description="Cards de indicador reutilizáveis, com chip de tendência.">
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              <StatCard label="Receita recorrente" value="$12.4k" delta={12.4} hint="vs. mês anterior" icon={<Wallet />} />
-              <StatCard label="Integrantes" value="48" delta={6.2} hint="4 novos esta semana" icon={<Users />} />
-              <StatCard label="Ativação" value="73%" delta={-3.1} hint="meta: 80%" icon={<TrendingUp />} />
-              <StatCard label="Churn" value="1.8%" delta={-0.4} hint="abaixo do limite" icon={<TrendingUp />} />
+              <StatCard label="Receita recorrente" value="$12.4k" delta={12.4} hint="vs. mês anterior" icon={<Wallet />} trend={[8, 9, 8.5, 10, 11, 10.5, 12.4]} />
+              <StatCard label="Integrantes" value="48" delta={6.2} hint="4 novos esta semana" icon={<Users />} trend={[40, 41, 43, 42, 45, 47, 48]} />
+              <StatCard label="Ativação" value="73%" delta={-3.1} hint="meta: 80%" icon={<TrendingUp />} trend={[78, 76, 77, 75, 74, 75, 73]} />
+              <StatCard label="Churn" value="1.8%" delta={-0.4} hint="abaixo do limite" icon={<TrendingUp />} trend={[2.4, 2.2, 2.3, 2.0, 1.9, 2.0, 1.8]} />
             </div>
           </Section>
 
