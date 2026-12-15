@@ -37,6 +37,10 @@ import { ProgressRing } from '@/components/ui/progress-ring';
 import { CodeBlock } from '@/components/ui/code-block';
 import { Combobox } from '@/components/ui/combobox';
 import { DateRangePicker } from '@/components/ui/date-range-picker';
+import { Stepper } from '@/components/ui/stepper';
+import { TagInput } from '@/components/ui/tag-input';
+import { Navbar } from '@/components/ui/navbar';
+import { UploadCloud } from 'lucide-react';
 import type { DateRange } from 'react-day-picker';
 import { AlignLeft, AlignCenter, AlignRight, Inbox, PanelRight, Trash2, TrendingUp, Users, Wallet } from 'lucide-react';
 import { AreaTrend, BarCompare, ChartCard, DonutSplit } from '@/features/charts/charts';
@@ -87,6 +91,13 @@ export default function App() {
   const [page, setPage] = useState(6);
   const [country, setCountry] = useState('br');
   const [range, setRange] = useState<DateRange | undefined>();
+  const [step, setStep] = useState(1);
+  const [tags, setTags] = useState(['react', 'typescript', 'tailwind']);
+
+  const uploadToast = () => {
+    const upload = new Promise((resolve) => setTimeout(resolve, 1800));
+    toast.promise(upload, { loading: 'Enviando arquivo…', success: 'Upload concluído', error: 'Falha no upload' });
+  };
 
   const undoToast = () => {
     toast('Integrante removido', {
@@ -368,6 +379,36 @@ export default function App() {
                   <Calendar mode="single" selected={calDate} onSelect={setCalDate} />
                 </CardContent>
               </Card>
+            </div>
+          </Section>
+
+          {/* Navigation & flow */}
+          <Section id="fluxo" eyebrow="Navegação & fluxo" title="Navbar, stepper, tags e upload" description="Shell de navegação responsivo, indicador de etapas, entrada de tags e toast de progresso.">
+            <div className="flex flex-col gap-5">
+              <Navbar
+                brand="Nebula"
+                items={[{ label: 'Painel', href: '#', active: true }, { label: 'Integrantes', href: '#' }, { label: 'Faturamento', href: '#' }, { label: 'Ajustes', href: '#' }]}
+                actions={<Button size="sm">Convidar</Button>}
+              />
+              <div className="grid gap-5 md:grid-cols-2">
+                <Card>
+                  <CardHeader><CardTitle className="text-base">Stepper</CardTitle><CardDescription>Fluxo de várias etapas.</CardDescription></CardHeader>
+                  <CardContent className="flex flex-col gap-5">
+                    <Stepper steps={['Conta', 'Perfil', 'Plano', 'Pronto']} current={step} />
+                    <div className="flex gap-2">
+                      <Button variant="outline" size="sm" onClick={() => setStep((s) => Math.max(0, s - 1))} disabled={step === 0}>Voltar</Button>
+                      <Button size="sm" onClick={() => setStep((s) => Math.min(3, s + 1))} disabled={step === 3}>Avançar</Button>
+                    </div>
+                  </CardContent>
+                </Card>
+                <Card>
+                  <CardHeader><CardTitle className="text-base">Tags & upload</CardTitle><CardDescription>Entrada de tags e toast de progresso.</CardDescription></CardHeader>
+                  <CardContent className="flex flex-col gap-4">
+                    <div className="flex flex-col gap-1.5"><Label>Tecnologias</Label><TagInput value={tags} onChange={setTags} /></div>
+                    <Button variant="outline" size="sm" className="self-start" onClick={uploadToast}><UploadCloud /> Enviar arquivo</Button>
+                  </CardContent>
+                </Card>
+              </div>
             </div>
           </Section>
 
