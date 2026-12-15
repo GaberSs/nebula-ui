@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Bell, Command as CommandIcon, Info, Moon, Sparkles, Sun } from 'lucide-react';
+import { Bell, Info, Moon, Sparkles, Sun } from 'lucide-react';
 import { Toaster, toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -104,7 +104,7 @@ export default function App() {
             <div className="mt-7 flex flex-wrap gap-3">
               <Button size="lg" asChild><a href="#data">Ver a data table</a></Button>
               <Button size="lg" variant="outline" onClick={() => document.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', metaKey: true }))}>
-                <CommandIcon /> Abrir paleta <span className="font-mono text-muted-foreground">({MOD_KEY} K)</span>
+                Abrir paleta <span className="font-mono text-muted-foreground">({MOD_KEY} K)</span>
               </Button>
             </div>
           </div>
