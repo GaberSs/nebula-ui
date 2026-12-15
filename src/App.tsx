@@ -21,7 +21,21 @@ import { Spinner } from '@/components/ui/spinner';
 import { StatCard } from '@/components/ui/stat-card';
 import { EmptyState } from '@/components/ui/empty-state';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
-import { Inbox, TrendingUp, Users, Wallet } from 'lucide-react';
+import { Slider } from '@/components/ui/slider';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
+import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
+import { Rating } from '@/components/ui/rating';
+import { PinInput } from '@/components/ui/pin-input';
+import { HoverCard, HoverCardContent, HoverCardTrigger } from '@/components/ui/hover-card';
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '@/components/ui/alert-dialog';
+import { Sheet, SheetClose, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
+import { Breadcrumb } from '@/components/ui/breadcrumb';
+import { Pagination } from '@/components/ui/pagination';
+import { Kbd } from '@/components/ui/kbd';
+import { Timeline } from '@/components/ui/timeline';
+import { ProgressRing } from '@/components/ui/progress-ring';
+import { CodeBlock } from '@/components/ui/code-block';
+import { AlignLeft, AlignCenter, AlignRight, Inbox, PanelRight, TrendingUp, Users, Wallet } from 'lucide-react';
 import { AreaTrend, BarCompare, ChartCard, DonutSplit } from '@/features/charts/charts';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { DataTable } from '@/features/members/DataTable';
@@ -62,6 +76,12 @@ export default function App() {
   const [seats, setSeats] = useState(5);
   const [date, setDate] = useState<Date | undefined>(new Date());
   const [calDate, setCalDate] = useState<Date | undefined>(new Date());
+  const [volume, setVolume] = useState([60]);
+  const [plan, setPlan] = useState('pro');
+  const [align, setAlign] = useState('left');
+  const [stars, setStars] = useState(4);
+  const [pin, setPin] = useState('');
+  const [page, setPage] = useState(6);
 
   return (
     <TooltipProvider delayDuration={200}>
@@ -309,6 +329,118 @@ export default function App() {
                 <CardHeader><CardTitle className="text-base">Calendário inline</CardTitle><CardDescription>O mesmo componente, embutido.</CardDescription></CardHeader>
                 <CardContent className="flex justify-center">
                   <Calendar mode="single" selected={calDate} onSelect={setCalDate} />
+                </CardContent>
+              </Card>
+            </div>
+          </Section>
+
+          {/* More inputs */}
+          <Section id="controles" eyebrow="Controles" title="Slider, opções, avaliação e PIN" description="Mais entradas reutilizáveis: slider, radio group, segmented control, estrelas e código de verificação.">
+            <div className="grid gap-5 md:grid-cols-2">
+              <Card>
+                <CardHeader><CardTitle className="text-base">Slider</CardTitle><CardDescription>Volume: {volume[0]}%</CardDescription></CardHeader>
+                <CardContent><Slider value={volume} onValueChange={setVolume} max={100} step={1} /></CardContent>
+              </Card>
+              <Card>
+                <CardHeader><CardTitle className="text-base">Segmented control</CardTitle><CardDescription>Alinhamento: {align}</CardDescription></CardHeader>
+                <CardContent>
+                  <ToggleGroup type="single" value={align} onValueChange={(v) => v && setAlign(v)}>
+                    <ToggleGroupItem value="left" aria-label="Esquerda"><AlignLeft /></ToggleGroupItem>
+                    <ToggleGroupItem value="center" aria-label="Centro"><AlignCenter /></ToggleGroupItem>
+                    <ToggleGroupItem value="right" aria-label="Direita"><AlignRight /></ToggleGroupItem>
+                  </ToggleGroup>
+                </CardContent>
+              </Card>
+              <Card>
+                <CardHeader><CardTitle className="text-base">Radio group</CardTitle><CardDescription>Plano selecionado: {plan}</CardDescription></CardHeader>
+                <CardContent>
+                  <RadioGroup value={plan} onValueChange={setPlan}>
+                    {[['free', 'Grátis'], ['pro', 'Pro'], ['team', 'Time']].map(([v, l]) => (
+                      <label key={v} className="flex items-center gap-2.5 text-sm"><RadioGroupItem value={v} /> {l}</label>
+                    ))}
+                  </RadioGroup>
+                </CardContent>
+              </Card>
+              <Card>
+                <CardHeader><CardTitle className="text-base">Avaliação & PIN</CardTitle><CardDescription>Estrelas e código de verificação.</CardDescription></CardHeader>
+                <CardContent className="flex flex-col gap-5">
+                  <div className="flex flex-col gap-1.5"><Label>Avaliação ({stars}/5)</Label><Rating value={stars} onChange={setStars} /></div>
+                  <div className="flex flex-col gap-1.5"><Label>Código de verificação</Label><PinInput value={pin} onChange={setPin} length={6} /></div>
+                </CardContent>
+              </Card>
+            </div>
+          </Section>
+
+          {/* Overlays */}
+          <Section id="overlays" eyebrow="Overlays" title="Hover card, confirmação e drawer" description="Camadas reutilizáveis: hover card, diálogo de confirmação, sheet lateral e collapsible.">
+            <Card>
+              <CardContent className="flex flex-wrap items-center gap-3 pt-5">
+                <HoverCard>
+                  <HoverCardTrigger asChild><Button variant="outline">Hover card</Button></HoverCardTrigger>
+                  <HoverCardContent>
+                    <div className="flex items-center gap-3">
+                      <Avatar><AvatarFallback>NB</AvatarFallback></Avatar>
+                      <div><p className="text-sm font-medium">Nebula UI</p><p className="text-xs text-muted-foreground">28 componentes reutilizáveis</p></div>
+                    </div>
+                  </HoverCardContent>
+                </HoverCard>
+
+                <AlertDialog>
+                  <AlertDialogTrigger asChild><Button variant="destructive">Excluir conta</Button></AlertDialogTrigger>
+                  <AlertDialogContent>
+                    <AlertDialogHeader>
+                      <AlertDialogTitle>Tem certeza?</AlertDialogTitle>
+                      <AlertDialogDescription>Esta ação não pode ser desfeita. Sua conta e seus dados serão removidos.</AlertDialogDescription>
+                    </AlertDialogHeader>
+                    <AlertDialogFooter>
+                      <AlertDialogCancel>Cancelar</AlertDialogCancel>
+                      <AlertDialogAction destructive onClick={() => toast.error('Conta excluída')}>Excluir</AlertDialogAction>
+                    </AlertDialogFooter>
+                  </AlertDialogContent>
+                </AlertDialog>
+
+                <Sheet>
+                  <SheetTrigger asChild><Button variant="outline"><PanelRight /> Abrir drawer</Button></SheetTrigger>
+                  <SheetContent side="right">
+                    <SheetHeader>
+                      <SheetTitle>Detalhes</SheetTitle>
+                      <SheetDescription>Um painel lateral para edição e detalhes.</SheetDescription>
+                    </SheetHeader>
+                    <Separator />
+                    <p className="text-sm text-muted-foreground">Conteúdo do drawer. Fecha no X, no Esc ou clicando fora.</p>
+                    <SheetClose asChild><Button className="mt-auto">Concluir</Button></SheetClose>
+                  </SheetContent>
+                </Sheet>
+              </CardContent>
+            </Card>
+          </Section>
+
+          {/* Display & navigation */}
+          <Section id="exibicao" eyebrow="Exibição" title="Navegação, feed e código" description="Breadcrumb, paginação, timeline, atalhos de teclado, anel de progresso e bloco de código.">
+            <div className="grid gap-5 md:grid-cols-2">
+              <Card>
+                <CardHeader><CardTitle className="text-base">Navegação</CardTitle><CardDescription>Breadcrumb, paginação e teclas.</CardDescription></CardHeader>
+                <CardContent className="flex flex-col gap-5">
+                  <Breadcrumb items={[{ label: 'Início', href: '#' }, { label: 'Integrantes', href: '#' }, { label: 'Ana Souza' }]} />
+                  <Pagination page={page} pageCount={20} onPageChange={setPage} />
+                  <div className="flex items-center gap-1.5 text-sm text-muted-foreground">Salvar: <Kbd>{MOD_KEY}</Kbd> <Kbd>S</Kbd></div>
+                </CardContent>
+              </Card>
+              <Card>
+                <CardHeader><CardTitle className="text-base">Atividade & progresso</CardTitle><CardDescription>Timeline e anel de progresso.</CardDescription></CardHeader>
+                <CardContent className="flex items-start justify-between gap-4">
+                  <Timeline items={[
+                    { title: 'Conta criada', time: '09:12', tone: 'success' },
+                    { title: 'Convite enviado', time: '10:03', tone: 'primary' },
+                    { title: 'Plano atualizado', time: '11:20', tone: 'warning', description: 'Pro → Time' },
+                  ]} />
+                  <ProgressRing value={73} />
+                </CardContent>
+              </Card>
+              <Card className="md:col-span-2">
+                <CardHeader><CardTitle className="text-base">Bloco de código</CardTitle><CardDescription>Com botão de copiar.</CardDescription></CardHeader>
+                <CardContent>
+                  <CodeBlock language="tsx" code={`import { Button } from '@/components/ui/button';\n\nexport function Save() {\n  return <Button>Salvar alterações</Button>;\n}`} />
                 </CardContent>
               </Card>
             </div>
