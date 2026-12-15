@@ -1,6 +1,21 @@
 @import 'tailwindcss';
+@import 'tw-animate-css';
 
 @custom-variant dark (&:is(.dark *));
+
+/* Accordion slide (uses Radix's measured content height) */
+@theme {
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
+}
+@keyframes accordion-down {
+  from { height: 0; }
+  to { height: var(--radix-accordion-content-height); }
+}
+@keyframes accordion-up {
+  from { height: var(--radix-accordion-content-height); }
+  to { height: 0; }
+}
 
 /* ============================================================
    Design tokens — "Midnight / Violet"
@@ -8,49 +23,51 @@
 :root {
   --radius: 0.75rem;
 
-  --background: #fafaff;
-  --foreground: #17161f;
+  /* Identidade: azul marinho (navy) */
+  --background: #f5f7fb;
+  --foreground: #0c1526;
   --card: #ffffff;
-  --card-foreground: #17161f;
+  --card-foreground: #0c1526;
   --popover: #ffffff;
-  --popover-foreground: #17161f;
-  --primary: #6d4dff;
+  --popover-foreground: #0c1526;
+  --primary: #1e40af;
   --primary-foreground: #ffffff;
-  --secondary: #f1f0fb;
-  --secondary-foreground: #2a2740;
-  --muted: #f3f3f8;
-  --muted-foreground: #6b6980;
-  --accent: #efeaff;
-  --accent-foreground: #4b2fd6;
+  --secondary: #eef2fb;
+  --secondary-foreground: #1a2a4a;
+  --muted: #eff3f9;
+  --muted-foreground: #596782;
+  --accent: #e3ecfb;
+  --accent-foreground: #173a96;
   --destructive: #e5484d;
   --success: #2ca36a;
   --warning: #d9892a;
-  --border: #e7e6f0;
-  --input: #e4e3ef;
-  --ring: #6d4dff;
+  --border: #e2e8f2;
+  --input: #dbe2ee;
+  --ring: #1e40af;
 }
 
 .dark {
-  --background: #0a0912;
-  --foreground: #ecebf5;
-  --card: #121020;
-  --card-foreground: #ecebf5;
-  --popover: #15132447;
-  --popover-foreground: #ecebf5;
-  --primary: #8b7bff;
-  --primary-foreground: #0a0912;
-  --secondary: #1b1930;
-  --secondary-foreground: #d7d5ea;
-  --muted: #171528;
-  --muted-foreground: #9a97b6;
-  --accent: #241f44;
-  --accent-foreground: #cdc3ff;
+  /* Identidade: azul marinho profundo */
+  --background: #070d1a;
+  --foreground: #e7edf7;
+  --card: #0e1728;
+  --card-foreground: #e7edf7;
+  --popover: #0e1728d9;
+  --popover-foreground: #e7edf7;
+  --primary: #4f86f2;
+  --primary-foreground: #06122a;
+  --secondary: #16233c;
+  --secondary-foreground: #cdd8ec;
+  --muted: #121d33;
+  --muted-foreground: #8c9ab7;
+  --accent: #1a2b4a;
+  --accent-foreground: #bcd0f5;
   --destructive: #ff6166;
   --success: #3ddc97;
   --warning: #f0a23b;
-  --border: #262238;
-  --input: #2a2640;
-  --ring: #8b7bff;
+  --border: #1e2c45;
+  --input: #233350;
+  --ring: #4f86f2;
 }
 
 @theme inline {
@@ -110,9 +127,9 @@
   }
 }
 
-/* Aurora backdrop used on the hero */
+/* Aurora backdrop used on the hero — marine blue to cyan */
 .aurora {
   background:
-    radial-gradient(60% 50% at 15% 0%, color-mix(in oklab, var(--primary) 26%, transparent), transparent 70%),
-    radial-gradient(45% 40% at 95% 10%, color-mix(in oklab, var(--warning) 20%, transparent), transparent 70%);
+    radial-gradient(60% 50% at 15% 0%, color-mix(in oklab, var(--primary) 30%, transparent), transparent 70%),
+    radial-gradient(45% 40% at 95% 10%, color-mix(in oklab, #22d3ee 20%, transparent), transparent 70%);
 }

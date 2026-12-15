@@ -15,6 +15,13 @@ import { NumberInput } from '@/components/ui/number-input';
 import { DatePicker } from '@/components/ui/date-picker';
 import { Calendar } from '@/components/ui/calendar';
 import { Label } from '@/components/ui/label';
+import { Alert } from '@/components/ui/alert';
+import { Progress } from '@/components/ui/progress';
+import { Spinner } from '@/components/ui/spinner';
+import { StatCard } from '@/components/ui/stat-card';
+import { EmptyState } from '@/components/ui/empty-state';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
+import { Inbox, TrendingUp, Users, Wallet } from 'lucide-react';
 import { AreaTrend, BarCompare, ChartCard, DonutSplit } from '@/features/charts/charts';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { DataTable } from '@/features/members/DataTable';
@@ -104,6 +111,16 @@ export default function App() {
         </header>
 
         <main className="mx-auto flex max-w-5xl flex-col gap-16 px-6 py-16">
+          {/* KPI cards */}
+          <Section id="metricas" eyebrow="Visão geral" title="Métricas" description="Cards de indicador reutilizáveis, com chip de tendência.">
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              <StatCard label="Receita recorrente" value="$12.4k" delta={12.4} hint="vs. mês anterior" icon={<Wallet />} />
+              <StatCard label="Integrantes" value="48" delta={6.2} hint="4 novos esta semana" icon={<Users />} />
+              <StatCard label="Ativação" value="73%" delta={-3.1} hint="meta: 80%" icon={<TrendingUp />} />
+              <StatCard label="Churn" value="1.8%" delta={-0.4} hint="abaixo do limite" icon={<TrendingUp />} />
+            </div>
+          </Section>
+
           {/* Components gallery */}
           <Section id="componentes" eyebrow="Biblioteca" title="Componentes" description="Variantes construídas com class-variance-authority e tokens de tema.">
             <div className="grid gap-5 md:grid-cols-2">
@@ -228,6 +245,39 @@ export default function App() {
             </div>
           </Section>
 
+          {/* Feedback */}
+          <Section id="feedback" eyebrow="Feedback" title="Alertas, progresso e estados" description="Comunicação de estado reutilizável: alertas, barras de progresso, spinner e empty state.">
+            <div className="grid gap-5 md:grid-cols-2">
+              <div className="flex flex-col gap-3">
+                <Alert variant="info" title="Dica">Use ⌘K para abrir a paleta de comandos.</Alert>
+                <Alert variant="success" title="Pagamento confirmado">Seu plano foi atualizado.</Alert>
+                <Alert variant="warning" title="Uso próximo do limite">Você usou 92% dos assentos.</Alert>
+                <Alert variant="destructive" title="Falha ao sincronizar">Tentaremos novamente em instantes.</Alert>
+              </div>
+              <div className="flex flex-col gap-5">
+                <Card>
+                  <CardContent className="flex flex-col gap-4 pt-5">
+                    <div className="flex flex-col gap-1.5">
+                      <div className="flex justify-between text-sm"><span>Armazenamento</span><span className="text-muted-foreground tabular-nums">73%</span></div>
+                      <Progress value={73} />
+                    </div>
+                    <div className="flex flex-col gap-1.5">
+                      <div className="flex justify-between text-sm"><span>Assentos</span><span className="text-muted-foreground tabular-nums">92%</span></div>
+                      <Progress value={92} tone="warning" />
+                    </div>
+                    <div className="flex items-center gap-2 text-sm text-muted-foreground"><Spinner /> Sincronizando…</div>
+                  </CardContent>
+                </Card>
+                <EmptyState
+                  icon={<Inbox />}
+                  title="Nenhuma notificação"
+                  description="Quando algo acontecer, aparece aqui."
+                  action={<Button variant="outline" size="sm">Atualizar</Button>}
+                />
+              </div>
+            </div>
+          </Section>
+
           {/* Advanced inputs */}
           <Section id="entradas" eyebrow="Entradas" title="Numérico, data e calendário" description="Controles reutilizáveis: input numérico com steppers, date picker e calendário inline.">
             <div className="grid gap-5 md:grid-cols-2">
@@ -270,6 +320,26 @@ export default function App() {
               <CardContent className="pt-5">
                 <InviteForm />
               </CardContent>
+            </Card>
+          </Section>
+
+          {/* FAQ */}
+          <Section id="faq" eyebrow="Ajuda" title="Perguntas frequentes" description="Accordion acessível do Radix, um item aberto por vez.">
+            <Card className="px-5">
+              <Accordion type="single" collapsible defaultValue="q1">
+                <AccordionItem value="q1">
+                  <AccordionTrigger>Posso usar estes componentes no meu projeto?</AccordionTrigger>
+                  <AccordionContent>Sim. São construídos sobre Radix e Tailwind, copiáveis para dentro do seu código — você fica dono deles, como no modelo do shadcn.</AccordionContent>
+                </AccordionItem>
+                <AccordionItem value="q2">
+                  <AccordionTrigger>Como funciona o tema claro/escuro?</AccordionTrigger>
+                  <AccordionContent>Todas as cores vêm de tokens (CSS custom properties) mapeados no Tailwind v4. Trocar a classe <code>dark</code> reestiliza tudo, sem variantes duplicadas.</AccordionContent>
+                </AccordionItem>
+                <AccordionItem value="q3">
+                  <AccordionTrigger>É acessível?</AccordionTrigger>
+                  <AccordionContent>Os overlays, abas, accordion e seleção usam primitivos do Radix (foco, teclado e ARIA), com foco visível em todos os controles.</AccordionContent>
+                </AccordionItem>
+              </Accordion>
             </Card>
           </Section>
 
