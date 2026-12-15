@@ -8,9 +8,11 @@ import {
   getSortedRowModel,
   useReactTable,
   type ColumnFiltersState,
+  type RowSelectionState,
   type SortingState,
 } from '@tanstack/react-table';
-import { ArrowDown, ArrowUp, ChevronsUpDown, Search } from 'lucide-react';
+import { ArrowDown, ArrowUp, ChevronsUpDown, Search, UserX, X } from 'lucide-react';
+import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -30,21 +32,27 @@ export function DataTable() {
   const [sorting, setSorting] = useState<SortingState>([{ id: 'mrr', desc: true }]);
   const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
   const [globalFilter, setGlobalFilter] = useState('');
+  const [rowSelection, setRowSelection] = useState<RowSelectionState>({});
 
   const table = useReactTable({
     data: data ?? [],
     columns,
-    state: { sorting, columnFilters, globalFilter },
+    state: { sorting, columnFilters, globalFilter, rowSelection },
     onSortingChange: setSorting,
     onColumnFiltersChange: setColumnFilters,
     onGlobalFilterChange: setGlobalFilter,
+    onRowSelectionChange: setRowSelection,
+    enableRowSelection: true,
     globalFilterFn: 'includesString',
+    getRowId: (r) => r.id,
     getCoreRowModel: getCoreRowModel(),
     getSortedRowModel: getSortedRowModel(),
     getFilteredRowModel: getFilteredRowModel(),
     getPaginationRowModel: getPaginationRowModel(),
     initialState: { pagination: { pageSize: 8 } },
   });
+
+  const selectedCount = Object.keys(rowSelection).length;
 
   const statusValue = (columnFilters.find((f) => f.id === 'status')?.value as Status | undefined) ?? 'all';
   const setStatus = (v: Status | 'all') =>
@@ -61,6 +69,32 @@ export function DataTable() {
 
   return (
     <div className="flex flex-col gap-4">
+      {/* bulk action bar */}
+      {selectedCount > 0 && (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-primary/30 bg-primary/5 px-3 py-2">
+          <span className="text-sm font-medium">{selectedCount} selecionado(s)</span>
+          <div className="flex items-center gap-2">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => { toast.warning(`${selectedCount} integrante(s) suspenso(s)`); table.resetRowSelection(); }}
+            >
+              <UserX /> Suspender
+            </Button>
+            <Button
+              variant="destructive"
+              size="sm"
+              onClick={() => { toast.error(`${selectedCount} integrante(s) removido(s)`); table.resetRowSelection(); }}
+            >
+              Remover
+            </Button>
+            <Button variant="ghost" size="icon" className="size-8" aria-label="Limpar seleção" onClick={() => table.resetRowSelection()}>
+              <X />
+            </Button>
+          </div>
+        </div>
+      )}
+
       {/* toolbar */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="relative w-full max-w-xs">
@@ -130,7 +164,7 @@ export function DataTable() {
               ))
             ) : table.getRowModel().rows.length ? (
               table.getRowModel().rows.map((row) => (
-                <TableRow key={row.id}>
+                <TableRow key={row.id} className={row.getIsSelected() ? 'bg-primary/5' : undefined}>
                   {row.getVisibleCells().map((cell) => (
                     <TableCell key={cell.id}>{flexRender(cell.column.columnDef.cell, cell.getContext())}</TableCell>
                   ))}

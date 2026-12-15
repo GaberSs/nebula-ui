@@ -35,7 +35,10 @@ import { Kbd } from '@/components/ui/kbd';
 import { Timeline } from '@/components/ui/timeline';
 import { ProgressRing } from '@/components/ui/progress-ring';
 import { CodeBlock } from '@/components/ui/code-block';
-import { AlignLeft, AlignCenter, AlignRight, Inbox, PanelRight, TrendingUp, Users, Wallet } from 'lucide-react';
+import { Combobox } from '@/components/ui/combobox';
+import { DateRangePicker } from '@/components/ui/date-range-picker';
+import type { DateRange } from 'react-day-picker';
+import { AlignLeft, AlignCenter, AlignRight, Inbox, PanelRight, Trash2, TrendingUp, Users, Wallet } from 'lucide-react';
 import { AreaTrend, BarCompare, ChartCard, DonutSplit } from '@/features/charts/charts';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { DataTable } from '@/features/members/DataTable';
@@ -82,6 +85,15 @@ export default function App() {
   const [stars, setStars] = useState(4);
   const [pin, setPin] = useState('');
   const [page, setPage] = useState(6);
+  const [country, setCountry] = useState('br');
+  const [range, setRange] = useState<DateRange | undefined>();
+
+  const undoToast = () => {
+    toast('Integrante removido', {
+      description: 'Ana Souza foi removida.',
+      action: { label: 'Desfazer', onClick: () => toast.success('Remoção desfeita') },
+    });
+  };
 
   return (
     <TooltipProvider delayDuration={200}>
@@ -286,6 +298,8 @@ export default function App() {
                       <Progress value={92} tone="warning" />
                     </div>
                     <div className="flex items-center gap-2 text-sm text-muted-foreground"><Spinner /> Sincronizando…</div>
+                    <Separator />
+                    <Button variant="outline" size="sm" className="self-start" onClick={undoToast}><Trash2 /> Remover com desfazer</Button>
                   </CardContent>
                 </Card>
                 <EmptyState
@@ -322,6 +336,29 @@ export default function App() {
                 <CardContent className="flex flex-col gap-2">
                   <Label>Data de início</Label>
                   <DatePicker value={date} onChange={setDate} />
+                </CardContent>
+              </Card>
+
+              <Card>
+                <CardHeader><CardTitle className="text-base">Combobox</CardTitle><CardDescription>Select com busca (autocomplete).</CardDescription></CardHeader>
+                <CardContent className="flex flex-col gap-2">
+                  <Label>País</Label>
+                  <Combobox
+                    value={country}
+                    onChange={setCountry}
+                    options={[
+                      { value: 'br', label: 'Brasil' }, { value: 'pt', label: 'Portugal' }, { value: 'us', label: 'Estados Unidos' },
+                      { value: 'es', label: 'Espanha' }, { value: 'de', label: 'Alemanha' }, { value: 'jp', label: 'Japão' },
+                    ]}
+                  />
+                </CardContent>
+              </Card>
+
+              <Card>
+                <CardHeader><CardTitle className="text-base">Período (date range)</CardTitle><CardDescription>Calendário de dois meses em popover.</CardDescription></CardHeader>
+                <CardContent className="flex flex-col gap-2">
+                  <Label>Intervalo</Label>
+                  <DateRangePicker value={range} onChange={setRange} />
                 </CardContent>
               </Card>
 
