@@ -1,5 +1,5 @@
 import * as DialogPrimitive from '@radix-ui/react-dialog';
-import { CreditCard, LayoutGrid, Moon, Sparkles, Sun, Table2, UserPlus } from 'lucide-react';
+import { CreditCard, FileText, LayoutGrid, Moon, Sparkles, Sun, Table2, UserPlus } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { toast } from 'sonner';
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '@/components/ui/command';
@@ -39,6 +39,7 @@ export function CommandPalette({ theme, onToggleTheme }: { theme: 'light' | 'dar
               <CommandEmpty>Nenhum resultado.</CommandEmpty>
               <CommandGroup heading="Navegação">
                 <CommandItem onSelect={() => run(() => goto('componentes'))}><LayoutGrid /> Ir para Componentes</CommandItem>
+                <CommandItem onSelect={() => run(() => goto('formularios'))}><FileText /> Ir para Formulários</CommandItem>
                 <CommandItem onSelect={() => run(() => goto('data'))}><Table2 /> Ir para Data table</CommandItem>
               </CommandGroup>
               <CommandGroup heading="Ações">
