@@ -47,6 +47,24 @@ import { Banner } from '@/components/ui/banner';
 import { DescriptionList } from '@/components/ui/description-list';
 import { FileDropzone } from '@/components/ui/file-dropzone';
 import { ComponentPreview } from '@/components/ui/component-preview';
+import { PageNav } from '@/components/ui/page-nav';
+
+const NAV_ITEMS = [
+  { id: 'metricas', label: 'Métricas' },
+  { id: 'componentes', label: 'Componentes' },
+  { id: 'graficos', label: 'Gráficos' },
+  { id: 'feedback', label: 'Feedback' },
+  { id: 'entradas', label: 'Entradas' },
+  { id: 'fluxo', label: 'Navegação & fluxo' },
+  { id: 'controles', label: 'Controles' },
+  { id: 'overlays', label: 'Overlays' },
+  { id: 'exibicao', label: 'Exibição' },
+  { id: 'mais', label: 'Mais' },
+  { id: 'docs', label: 'Documentação' },
+  { id: 'formularios', label: 'Formulários' },
+  { id: 'faq', label: 'FAQ' },
+  { id: 'data', label: 'Data table' },
+];
 import { Bold, Copy, Italic, Pencil, Trash2 as Trash, Underline, UploadCloud } from 'lucide-react';
 import type { DateRange } from 'react-day-picker';
 import { AlignLeft, AlignCenter, AlignRight, Inbox, PanelRight, Trash2, TrendingUp, Users, Wallet } from 'lucide-react';
@@ -160,7 +178,11 @@ export default function App() {
           </div>
         </header>
 
-        <main className="mx-auto flex max-w-5xl flex-col gap-16 px-6 py-16">
+        <div className="mx-auto flex max-w-6xl gap-10 px-6 py-16">
+          <aside className="hidden w-48 shrink-0 lg:block">
+            <div className="sticky top-8"><PageNav items={NAV_ITEMS} /></div>
+          </aside>
+          <main className="flex min-w-0 flex-1 flex-col gap-16 scroll-mt-8">
           {/* KPI cards */}
           <Section id="metricas" eyebrow="Visão geral" title="Métricas" description="Cards de indicador reutilizáveis, com chip de tendência.">
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -663,7 +685,8 @@ export default function App() {
           <Section id="data" eyebrow="Em ação" title="Data table" description="Busca, ordenação, filtro por status, ações por linha e paginação — com carregamento assíncrono via TanStack Query.">
             <DataTable />
           </Section>
-        </main>
+          </main>
+        </div>
 
         <footer className="border-t border-border">
           <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-2 px-6 py-6 text-sm text-muted-foreground">
