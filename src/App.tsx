@@ -51,6 +51,8 @@ import { PageNav } from '@/components/ui/page-nav';
 import { Carousel } from '@/components/ui/carousel';
 import { Menubar, MenubarContent, MenubarItem, MenubarMenu, MenubarSeparator, MenubarShortcut, MenubarTrigger } from '@/components/ui/menubar';
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from '@/components/ui/resizable';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { Drawer, DrawerClose, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, DrawerTitle, DrawerTrigger } from '@/components/ui/drawer';
 
 const NAV_ITEMS = [
   { id: 'metricas', label: 'Métricas' },
@@ -670,6 +672,43 @@ export default function App() {
                         <div className="grid h-full place-items-center text-sm text-muted-foreground">Conteúdo</div>
                       </ResizablePanel>
                     </ResizablePanelGroup>
+                  </CardContent>
+                </Card>
+              </div>
+              <div className="grid gap-5 lg:grid-cols-2">
+                <Card>
+                  <CardHeader><CardTitle className="text-base">Popover</CardTitle><CardDescription>Painel flutuante ancorado num gatilho.</CardDescription></CardHeader>
+                  <CardContent>
+                    <Popover>
+                      <PopoverTrigger asChild><Button variant="outline">Ajustar largura</Button></PopoverTrigger>
+                      <PopoverContent>
+                        <div className="grid gap-3">
+                          <div><p className="text-sm font-medium">Dimensões</p><p className="text-xs text-muted-foreground">Defina a largura do container.</p></div>
+                          <div className="flex items-center justify-between gap-3">
+                            <Label htmlFor="pw" className="text-xs">Largura</Label>
+                            <Input id="pw" defaultValue="320px" className="h-8 w-28" />
+                          </div>
+                        </div>
+                      </PopoverContent>
+                    </Popover>
+                  </CardContent>
+                </Card>
+                <Card>
+                  <CardHeader><CardTitle className="text-base">Drawer</CardTitle><CardDescription>Gaveta inferior com arraste (vaul).</CardDescription></CardHeader>
+                  <CardContent>
+                    <Drawer>
+                      <DrawerTrigger asChild><Button>Abrir gaveta</Button></DrawerTrigger>
+                      <DrawerContent>
+                        <DrawerHeader>
+                          <DrawerTitle>Confirmar ação</DrawerTitle>
+                          <DrawerDescription>Arraste para baixo ou use o botão para fechar.</DrawerDescription>
+                        </DrawerHeader>
+                        <DrawerFooter>
+                          <Button onClick={() => toast.success('Confirmado')}>Confirmar</Button>
+                          <DrawerClose asChild><Button variant="outline">Cancelar</Button></DrawerClose>
+                        </DrawerFooter>
+                      </DrawerContent>
+                    </Drawer>
                   </CardContent>
                 </Card>
               </div>
