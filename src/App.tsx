@@ -46,6 +46,7 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { Banner } from '@/components/ui/banner';
 import { DescriptionList } from '@/components/ui/description-list';
 import { FileDropzone } from '@/components/ui/file-dropzone';
+import { ComponentPreview } from '@/components/ui/component-preview';
 import { Bold, Copy, Italic, Pencil, Trash2 as Trash, Underline, UploadCloud } from 'lucide-react';
 import type { DateRange } from 'react-day-picker';
 import { AlignLeft, AlignCenter, AlignRight, Inbox, PanelRight, Trash2, TrendingUp, Users, Wallet } from 'lucide-react';
@@ -581,6 +582,51 @@ export default function App() {
                   </CardContent>
                 </Card>
               </div>
+            </div>
+          </Section>
+
+          {/* Docs */}
+          <Section id="docs" eyebrow="Documentação" title="Uso dos componentes" description="Cada bloco mostra o componente ao vivo e o código pronto pra copiar.">
+            <div className="grid gap-5 lg:grid-cols-2">
+              <ComponentPreview
+                name="Button"
+                description="Variantes e tamanhos."
+                code={`<Button>Primário</Button>\n<Button variant="outline">Outline</Button>\n<Button variant="destructive">Excluir</Button>`}
+              >
+                <Button>Primário</Button>
+                <Button variant="outline">Outline</Button>
+                <Button variant="destructive">Excluir</Button>
+              </ComponentPreview>
+
+              <ComponentPreview
+                name="Badge"
+                description="Estados semânticos."
+                code={`<Badge variant="success">Ativo</Badge>\n<Badge variant="warning">Pendente</Badge>\n<Badge variant="destructive">Erro</Badge>`}
+              >
+                <Badge variant="success">Ativo</Badge>
+                <Badge variant="warning">Pendente</Badge>
+                <Badge variant="destructive">Erro</Badge>
+              </ComponentPreview>
+
+              <ComponentPreview
+                name="Switch"
+                description="Alternância acessível."
+                code={`const [on, setOn] = useState(true);\n\n<Switch checked={on} onCheckedChange={setOn} />`}
+              >
+                <Switch defaultChecked aria-label="Exemplo" />
+                <span className="text-sm text-muted-foreground">Notificações</span>
+              </ComponentPreview>
+
+              <ComponentPreview
+                name="Progress"
+                description="Progresso com tom semântico."
+                code={`<Progress value={64} />\n<Progress value={92} tone="warning" />`}
+              >
+                <div className="flex w-full flex-col gap-3">
+                  <Progress value={64} />
+                  <Progress value={92} tone="warning" />
+                </div>
+              </ComponentPreview>
             </div>
           </Section>
 
