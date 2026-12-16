@@ -53,6 +53,8 @@ import { Menubar, MenubarContent, MenubarItem, MenubarMenu, MenubarSeparator, Me
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from '@/components/ui/resizable';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Drawer, DrawerClose, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, DrawerTitle, DrawerTrigger } from '@/components/ui/drawer';
+import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuLink, NavigationMenuList, NavigationMenuTrigger } from '@/components/ui/navigation-menu';
+import { AvatarGroup } from '@/components/ui/avatar-group';
 
 const NAV_ITEMS = [
   { id: 'metricas', label: 'Métricas' },
@@ -709,6 +711,44 @@ export default function App() {
                         </DrawerFooter>
                       </DrawerContent>
                     </Drawer>
+                  </CardContent>
+                </Card>
+              </div>
+              <div className="grid gap-5 lg:grid-cols-2">
+                <Card>
+                  <CardHeader><CardTitle className="text-base">Navigation menu</CardTitle><CardDescription>Barra de navegação com submenu.</CardDescription></CardHeader>
+                  <CardContent className="min-h-[9rem]">
+                    <NavigationMenu>
+                      <NavigationMenuList>
+                        <NavigationMenuItem>
+                          <NavigationMenuTrigger>Produtos</NavigationMenuTrigger>
+                          <NavigationMenuContent>
+                            <ul className="grid w-72 gap-1">
+                              {[['Analytics', 'Métricas em tempo real'], ['Automação', 'Fluxos sem código'], ['Relatórios', 'Exportáveis e agendados']].map(([t, d]) => (
+                                <li key={t}>
+                                  <NavigationMenuLink className="block rounded-md p-3 transition-colors hover:bg-accent">
+                                    <p className="text-sm font-medium">{t}</p>
+                                    <p className="text-xs text-muted-foreground">{d}</p>
+                                  </NavigationMenuLink>
+                                </li>
+                              ))}
+                            </ul>
+                          </NavigationMenuContent>
+                        </NavigationMenuItem>
+                        <NavigationMenuItem>
+                          <NavigationMenuLink className="inline-flex h-9 items-center rounded-md px-3 text-sm font-medium transition-colors hover:bg-accent">Preços</NavigationMenuLink>
+                        </NavigationMenuItem>
+                      </NavigationMenuList>
+                    </NavigationMenu>
+                  </CardContent>
+                </Card>
+                <Card>
+                  <CardHeader><CardTitle className="text-base">Avatar group</CardTitle><CardDescription>Pilha de avatares com excedente.</CardDescription></CardHeader>
+                  <CardContent className="flex items-center">
+                    <AvatarGroup
+                      max={4}
+                      members={[{ name: 'Ana Lima' }, { name: 'Bruno Sá' }, { name: 'Caio Reis' }, { name: 'Duda Melo' }, { name: 'Edu Nunes' }, { name: 'Fê Rocha' }]}
+                    />
                   </CardContent>
                 </Card>
               </div>
