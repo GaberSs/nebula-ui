@@ -70,6 +70,16 @@
   --ring: #4f86f2;
 }
 
+/* Paletas de acento alternativas (navy = padrão, sem data-accent) */
+[data-accent='emerald'] { --primary: #047857; --primary-foreground: #ffffff; --accent: #d9f2e6; --accent-foreground: #0b5338; --ring: #047857; }
+.dark[data-accent='emerald'] { --primary: #34d399; --primary-foreground: #052016; --accent: #123528; --accent-foreground: #a7f3cf; --ring: #34d399; }
+
+[data-accent='violet'] { --primary: #6d28d9; --primary-foreground: #ffffff; --accent: #ece2fb; --accent-foreground: #4c1d95; --ring: #6d28d9; }
+.dark[data-accent='violet'] { --primary: #a78bfa; --primary-foreground: #1b0f3a; --accent: #271a45; --accent-foreground: #ddd0fb; --ring: #a78bfa; }
+
+[data-accent='rose'] { --primary: #e11d6b; --primary-foreground: #ffffff; --accent: #fbe0ec; --accent-foreground: #9f1248; --ring: #e11d6b; }
+.dark[data-accent='rose'] { --primary: #fb7199; --primary-foreground: #2a0714; --accent: #3a1626; --accent-foreground: #fcc8d9; --ring: #fb7199; }
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);

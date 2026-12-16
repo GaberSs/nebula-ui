@@ -57,6 +57,7 @@ import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMe
 import { AvatarGroup } from '@/components/ui/avatar-group';
 import { TreeView } from '@/components/ui/tree-view';
 import { ColorTokens, RadiusScale, SpacingScale } from '@/components/ui/token-swatches';
+import { AccentSwitcher } from '@/components/ui/accent-switcher';
 
 const NAV_ITEMS = [
   { id: 'metricas', label: 'Métricas' },
@@ -167,6 +168,8 @@ export default function App() {
                 </TooltipTrigger>
                 <TooltipContent>Abrir paleta de comandos</TooltipContent>
               </Tooltip>
+              <AccentSwitcher className="mr-1" />
+              <Separator orientation="vertical" className="hidden h-5 sm:block" />
               <Sun className="size-4 text-muted-foreground" />
               <Switch checked={theme === 'dark'} onCheckedChange={toggle} aria-label="Alternar tema" />
               <Moon className="size-4 text-muted-foreground" />
