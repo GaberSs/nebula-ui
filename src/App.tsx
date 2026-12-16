@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { Bell, Info, Moon, Sparkles, Sun } from 'lucide-react';
 import { Toaster, toast } from 'sonner';
 import { Button } from '@/components/ui/button';
@@ -58,7 +58,14 @@ import { AvatarGroup } from '@/components/ui/avatar-group';
 import { TreeView } from '@/components/ui/tree-view';
 import { ColorTokens, RadiusScale, SpacingScale } from '@/components/ui/token-swatches';
 import { AccentSwitcher } from '@/components/ui/accent-switcher';
-import { Kanban } from '@/components/ui/kanban';
+
+const ChartsGrid = lazy(() => import('@/features/charts/ChartsGrid'));
+const DataTable = lazy(() => import('@/features/members/DataTable').then((m) => ({ default: m.DataTable })));
+const Kanban = lazy(() => import('@/components/ui/kanban').then((m) => ({ default: m.Kanban })));
+
+function BlockFallback({ className = 'h-64' }: { className?: string }) {
+  return <div className={`w-full animate-pulse rounded-xl border border-border bg-muted/40 ${className}`} />;
+}
 
 const NAV_ITEMS = [
   { id: 'metricas', label: 'Métricas' },
@@ -81,9 +88,7 @@ const NAV_ITEMS = [
 import { Bold, Copy, Italic, Pencil, Trash2 as Trash, Underline, UploadCloud } from 'lucide-react';
 import type { DateRange } from 'react-day-picker';
 import { AlignLeft, AlignCenter, AlignRight, Inbox, PanelRight, Trash2, TrendingUp, Users, Wallet } from 'lucide-react';
-import { AreaTrend, BarCompare, ChartCard, DonutSplit } from '@/features/charts/charts';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
-import { DataTable } from '@/features/members/DataTable';
 import { InviteForm } from '@/features/invite-form/InviteForm';
 import { CommandPalette } from '@/features/command-palette/CommandPalette';
 import { useTheme } from '@/hooks/useTheme';
@@ -105,16 +110,6 @@ function Section({ id, eyebrow, title, description, children }: { id: string; ey
   );
 }
 
-const AREA_DATA = [
-  { m: 'Jul', v: 1200 }, { m: 'Ago', v: 1700 }, { m: 'Set', v: 1500 },
-  { m: 'Out', v: 2100 }, { m: 'Nov', v: 2600 }, { m: 'Dez', v: 3200 },
-];
-const BAR_DATA = [
-  { t: 'Admin', v: 8 }, { t: 'Editor', v: 21 }, { t: 'Viewer', v: 34 }, { t: 'Owner', v: 1 },
-];
-const DONUT_DATA = [
-  { name: 'Ativos', v: 38 }, { name: 'Convidados', v: 7 }, { name: 'Suspensos', v: 3 },
-];
 
 export default function App() {
   const { theme, toggle } = useTheme();
@@ -313,15 +308,9 @@ export default function App() {
           {/* Charts */}
           <Section id="graficos" eyebrow="Dados" title="Gráficos" description="Componentes de gráfico reutilizáveis (área, barras, donut) que herdam as cores do tema.">
             <div className="grid gap-5 lg:grid-cols-2">
-              <ChartCard title="Receita recorrente" description="Últimos 6 meses (US$)">
-                <AreaTrend data={AREA_DATA} xKey="m" yKey="v" />
-              </ChartCard>
-              <ChartCard title="Integrantes por papel" description="Distribuição atual">
-                <BarCompare data={BAR_DATA} xKey="t" yKey="v" />
-              </ChartCard>
-              <ChartCard title="Status dos integrantes" description="Proporção da base">
-                <DonutSplit data={DONUT_DATA} nameKey="name" valueKey="v" />
-              </ChartCard>
+              <Suspense fallback={<><BlockFallback /><BlockFallback /><BlockFallback /></>}>
+                <ChartsGrid />
+              </Suspense>
               <Card>
                 <CardHeader><CardTitle className="text-base">Por que reutilizável</CardTitle><CardDescription>Um dado, três formas.</CardDescription></CardHeader>
                 <CardContent className="text-sm text-muted-foreground">
@@ -794,6 +783,7 @@ export default function App() {
               <Card>
                 <CardHeader><CardTitle className="text-base">Kanban</CardTitle><CardDescription>Arraste os cards entre colunas (@dnd-kit).</CardDescription></CardHeader>
                 <CardContent>
+                  <Suspense fallback={<BlockFallback className="h-56" />}>
                   <Kanban
                     columns={[
                       { id: 'todo', title: 'A fazer', cards: [
@@ -809,6 +799,7 @@ export default function App() {
                       ]},
                     ]}
                   />
+                  </Suspense>
                 </CardContent>
               </Card>
             </div>
@@ -910,7 +901,9 @@ export default function App() {
 
           {/* Data table */}
           <Section id="data" eyebrow="Em ação" title="Data table" description="Busca, ordenação, filtro por status, ações por linha e paginação — com carregamento assíncrono via TanStack Query.">
-            <DataTable />
+            <Suspense fallback={<BlockFallback className="h-96" />}>
+              <DataTable />
+            </Suspense>
           </Section>
           </main>
         </div>
