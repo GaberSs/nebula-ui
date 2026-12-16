@@ -58,6 +58,7 @@ import { AvatarGroup } from '@/components/ui/avatar-group';
 import { TreeView } from '@/components/ui/tree-view';
 import { ColorTokens, RadiusScale, SpacingScale } from '@/components/ui/token-swatches';
 import { AccentSwitcher } from '@/components/ui/accent-switcher';
+import { Kanban } from '@/components/ui/kanban';
 
 const NAV_ITEMS = [
   { id: 'metricas', label: 'Métricas' },
@@ -790,6 +791,26 @@ export default function App() {
                   </CardContent>
                 </Card>
               </div>
+              <Card>
+                <CardHeader><CardTitle className="text-base">Kanban</CardTitle><CardDescription>Arraste os cards entre colunas (@dnd-kit).</CardDescription></CardHeader>
+                <CardContent>
+                  <Kanban
+                    columns={[
+                      { id: 'todo', title: 'A fazer', cards: [
+                        { id: 'k1', title: 'Desenhar tela de onboarding', tag: 'Design' },
+                        { id: 'k2', title: 'Revisar tokens de cor', tag: 'DS' },
+                      ]},
+                      { id: 'doing', title: 'Em progresso', cards: [
+                        { id: 'k3', title: 'Integrar data table', tag: 'Front' },
+                      ]},
+                      { id: 'done', title: 'Concluído', cards: [
+                        { id: 'k4', title: 'Publicar demo', tag: 'Deploy' },
+                        { id: 'k5', title: 'Configurar CI', tag: 'Infra' },
+                      ]},
+                    ]}
+                  />
+                </CardContent>
+              </Card>
             </div>
           </Section>
 
