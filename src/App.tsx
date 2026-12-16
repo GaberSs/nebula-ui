@@ -48,6 +48,9 @@ import { DescriptionList } from '@/components/ui/description-list';
 import { FileDropzone } from '@/components/ui/file-dropzone';
 import { ComponentPreview } from '@/components/ui/component-preview';
 import { PageNav } from '@/components/ui/page-nav';
+import { Carousel } from '@/components/ui/carousel';
+import { Menubar, MenubarContent, MenubarItem, MenubarMenu, MenubarSeparator, MenubarShortcut, MenubarTrigger } from '@/components/ui/menubar';
+import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from '@/components/ui/resizable';
 
 const NAV_ITEMS = [
   { id: 'metricas', label: 'Métricas' },
@@ -60,6 +63,7 @@ const NAV_ITEMS = [
   { id: 'overlays', label: 'Overlays' },
   { id: 'exibicao', label: 'Exibição' },
   { id: 'mais', label: 'Mais' },
+  { id: 'blocos', label: 'Blocos grandes' },
   { id: 'docs', label: 'Documentação' },
   { id: 'formularios', label: 'Formulários' },
   { id: 'faq', label: 'FAQ' },
@@ -601,6 +605,71 @@ export default function App() {
                   <CardHeader><CardTitle className="text-base">Dropzone</CardTitle><CardDescription>Arrastar e soltar ou clicar para enviar.</CardDescription></CardHeader>
                   <CardContent>
                     <FileDropzone onFiles={(f) => toast.success(`${f.length} arquivo(s) selecionado(s)`)} />
+                  </CardContent>
+                </Card>
+              </div>
+            </div>
+          </Section>
+
+          {/* Big blocks */}
+          <Section id="blocos" eyebrow="Blocos grandes" title="Carousel, menubar e painéis" description="Componentes maiores: carrossel com embla, barra de menus e painéis redimensionáveis.">
+            <div className="flex flex-col gap-5">
+              <Card>
+                <CardHeader><CardTitle className="text-base">Carousel</CardTitle><CardDescription>Arraste ou use as setas; indicadores de posição.</CardDescription></CardHeader>
+                <CardContent>
+                  <Carousel>
+                    {['Analytics', 'Faturamento', 'Equipe', 'Integrações', 'Segurança', 'Relatórios'].map((t, i) => (
+                      <div key={t} className="flex h-28 flex-col justify-between rounded-lg border border-border bg-gradient-to-br from-primary/10 to-transparent p-4">
+                        <span className="text-xs text-muted-foreground">Módulo {i + 1}</span>
+                        <span className="text-lg font-semibold">{t}</span>
+                      </div>
+                    ))}
+                  </Carousel>
+                </CardContent>
+              </Card>
+              <div className="grid gap-5 lg:grid-cols-2">
+                <Card>
+                  <CardHeader><CardTitle className="text-base">Menubar</CardTitle><CardDescription>Barra de menus de aplicativo.</CardDescription></CardHeader>
+                  <CardContent>
+                    <Menubar>
+                      <MenubarMenu>
+                        <MenubarTrigger>Arquivo</MenubarTrigger>
+                        <MenubarContent>
+                          <MenubarItem>Novo <MenubarShortcut>{MOD_KEY} N</MenubarShortcut></MenubarItem>
+                          <MenubarItem>Abrir <MenubarShortcut>{MOD_KEY} O</MenubarShortcut></MenubarItem>
+                          <MenubarSeparator />
+                          <MenubarItem>Salvar <MenubarShortcut>{MOD_KEY} S</MenubarShortcut></MenubarItem>
+                        </MenubarContent>
+                      </MenubarMenu>
+                      <MenubarMenu>
+                        <MenubarTrigger>Editar</MenubarTrigger>
+                        <MenubarContent>
+                          <MenubarItem>Desfazer</MenubarItem>
+                          <MenubarItem>Refazer</MenubarItem>
+                        </MenubarContent>
+                      </MenubarMenu>
+                      <MenubarMenu>
+                        <MenubarTrigger>Ver</MenubarTrigger>
+                        <MenubarContent>
+                          <MenubarItem>Zoom +</MenubarItem>
+                          <MenubarItem>Zoom −</MenubarItem>
+                        </MenubarContent>
+                      </MenubarMenu>
+                    </Menubar>
+                  </CardContent>
+                </Card>
+                <Card>
+                  <CardHeader><CardTitle className="text-base">Painéis redimensionáveis</CardTitle><CardDescription>Arraste a alça para redimensionar.</CardDescription></CardHeader>
+                  <CardContent>
+                    <ResizablePanelGroup direction="horizontal" className="h-32 rounded-lg border border-border">
+                      <ResizablePanel defaultSize={40} minSize={20}>
+                        <div className="grid h-full place-items-center text-sm text-muted-foreground">Lateral</div>
+                      </ResizablePanel>
+                      <ResizableHandle withHandle />
+                      <ResizablePanel defaultSize={60} minSize={30}>
+                        <div className="grid h-full place-items-center text-sm text-muted-foreground">Conteúdo</div>
+                      </ResizablePanel>
+                    </ResizablePanelGroup>
                   </CardContent>
                 </Card>
               </div>
