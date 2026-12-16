@@ -40,7 +40,13 @@ import { DateRangePicker } from '@/components/ui/date-range-picker';
 import { Stepper } from '@/components/ui/stepper';
 import { TagInput } from '@/components/ui/tag-input';
 import { Navbar } from '@/components/ui/navbar';
-import { UploadCloud } from 'lucide-react';
+import { Toggle } from '@/components/ui/toggle';
+import { ContextMenu, ContextMenuContent, ContextMenuItem, ContextMenuLabel, ContextMenuSeparator, ContextMenuTrigger } from '@/components/ui/context-menu';
+import { ScrollArea } from '@/components/ui/scroll-area';
+import { Banner } from '@/components/ui/banner';
+import { DescriptionList } from '@/components/ui/description-list';
+import { FileDropzone } from '@/components/ui/file-dropzone';
+import { Bold, Copy, Italic, Pencil, Trash2 as Trash, Underline, UploadCloud } from 'lucide-react';
 import type { DateRange } from 'react-day-picker';
 import { AlignLeft, AlignCenter, AlignRight, Inbox, PanelRight, Trash2, TrendingUp, Users, Wallet } from 'lucide-react';
 import { AreaTrend, BarCompare, ChartCard, DonutSplit } from '@/features/charts/charts';
@@ -521,6 +527,60 @@ export default function App() {
                   <CodeBlock language="tsx" code={`import { Button } from '@/components/ui/button';\n\nexport function Save() {\n  return <Button>Salvar alterações</Button>;\n}`} />
                 </CardContent>
               </Card>
+            </div>
+          </Section>
+
+          {/* More components */}
+          <Section id="mais" eyebrow="Mais" title="Toggle, menu de contexto, scroll e upload" description="Banner, toggles de formatação, menu de clique direito, área com rolagem, lista de detalhes e dropzone.">
+            <div className="flex flex-col gap-5">
+              <Banner variant="primary" dismissible action={<Button variant="secondary" size="sm">Ver novidades</Button>}>
+                <b>Novo:</b> 55 componentes reutilizáveis já disponíveis.
+              </Banner>
+              <div className="grid gap-5 md:grid-cols-2">
+                <Card>
+                  <CardHeader><CardTitle className="text-base">Toggles & menu de contexto</CardTitle><CardDescription>Formatação e clique direito.</CardDescription></CardHeader>
+                  <CardContent className="flex flex-col gap-4">
+                    <div className="flex gap-1">
+                      <Toggle variant="outline" aria-label="Negrito"><Bold /></Toggle>
+                      <Toggle variant="outline" aria-label="Itálico"><Italic /></Toggle>
+                      <Toggle variant="outline" aria-label="Sublinhado"><Underline /></Toggle>
+                    </div>
+                    <ContextMenu>
+                      <ContextMenuTrigger className="grid h-24 place-items-center rounded-lg border border-dashed border-border text-sm text-muted-foreground">
+                        Clique com o botão direito aqui
+                      </ContextMenuTrigger>
+                      <ContextMenuContent>
+                        <ContextMenuLabel>Ações</ContextMenuLabel>
+                        <ContextMenuItem onSelect={() => toast('Editar')}><Pencil /> Editar</ContextMenuItem>
+                        <ContextMenuItem onSelect={() => toast.success('Copiado')}><Copy /> Duplicar</ContextMenuItem>
+                        <ContextMenuSeparator />
+                        <ContextMenuItem destructive onSelect={() => toast.error('Removido')}><Trash /> Remover</ContextMenuItem>
+                      </ContextMenuContent>
+                    </ContextMenu>
+                  </CardContent>
+                </Card>
+                <Card>
+                  <CardHeader><CardTitle className="text-base">Scroll area & detalhes</CardTitle><CardDescription>Rolagem estilizada e lista de atributos.</CardDescription></CardHeader>
+                  <CardContent className="flex flex-col gap-4">
+                    <ScrollArea className="h-28 rounded-md border border-border p-3">
+                      <div className="flex flex-col gap-2 text-sm">
+                        {Array.from({ length: 12 }).map((_, i) => <div key={i}>Item da lista nº {i + 1}</div>)}
+                      </div>
+                    </ScrollArea>
+                    <DescriptionList items={[
+                      { term: 'Plano', value: 'Pro' },
+                      { term: 'Assentos', value: '12 de 20' },
+                      { term: 'Renovação', value: '14/01/2027' },
+                    ]} />
+                  </CardContent>
+                </Card>
+                <Card className="md:col-span-2">
+                  <CardHeader><CardTitle className="text-base">Dropzone</CardTitle><CardDescription>Arrastar e soltar ou clicar para enviar.</CardDescription></CardHeader>
+                  <CardContent>
+                    <FileDropzone onFiles={(f) => toast.success(`${f.length} arquivo(s) selecionado(s)`)} />
+                  </CardContent>
+                </Card>
+              </div>
             </div>
           </Section>
 
