@@ -55,6 +55,7 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover
 import { Drawer, DrawerClose, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, DrawerTitle, DrawerTrigger } from '@/components/ui/drawer';
 import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuLink, NavigationMenuList, NavigationMenuTrigger } from '@/components/ui/navigation-menu';
 import { AvatarGroup } from '@/components/ui/avatar-group';
+import { TreeView } from '@/components/ui/tree-view';
 
 const NAV_ITEMS = [
   { id: 'metricas', label: 'Métricas' },
@@ -749,6 +750,38 @@ export default function App() {
                       max={4}
                       members={[{ name: 'Ana Lima' }, { name: 'Bruno Sá' }, { name: 'Caio Reis' }, { name: 'Duda Melo' }, { name: 'Edu Nunes' }, { name: 'Fê Rocha' }]}
                     />
+                  </CardContent>
+                </Card>
+              </div>
+              <div className="grid gap-5 lg:grid-cols-2">
+                <Card>
+                  <CardHeader><CardTitle className="text-base">Tree view</CardTitle><CardDescription>Árvore de arquivos com expandir/colapsar.</CardDescription></CardHeader>
+                  <CardContent>
+                    <TreeView
+                      defaultExpanded={['src', 'ui']}
+                      data={[
+                        { id: 'src', label: 'src', children: [
+                          { id: 'ui', label: 'components/ui', children: [
+                            { id: 'button', label: 'button.tsx' },
+                            { id: 'card', label: 'card.tsx' },
+                            { id: 'tree', label: 'tree-view.tsx' },
+                          ]},
+                          { id: 'app', label: 'App.tsx' },
+                          { id: 'css', label: 'index.css' },
+                        ]},
+                        { id: 'pkg', label: 'package.json' },
+                      ]}
+                    />
+                  </CardContent>
+                </Card>
+                <Card>
+                  <CardHeader><CardTitle className="text-base">Toasts</CardTitle><CardDescription>Variantes de notificação (sonner).</CardDescription></CardHeader>
+                  <CardContent className="flex flex-wrap gap-2">
+                    <Button variant="outline" size="sm" onClick={() => toast('Evento registrado', { description: 'Hoje às 13:45' })}>Padrão</Button>
+                    <Button variant="outline" size="sm" onClick={() => toast.success('Salvo com sucesso')}>Sucesso</Button>
+                    <Button variant="outline" size="sm" onClick={() => toast.error('Algo deu errado')}>Erro</Button>
+                    <Button variant="outline" size="sm" onClick={() => toast('Convite enviado', { action: { label: 'Desfazer', onClick: () => toast('Desfeito') } })}>Com ação</Button>
+                    <Button variant="outline" size="sm" onClick={() => toast.promise(new Promise((r) => setTimeout(r, 1200)), { loading: 'Processando…', success: 'Concluído', error: 'Falhou' })}>Promise</Button>
                   </CardContent>
                 </Card>
               </div>
