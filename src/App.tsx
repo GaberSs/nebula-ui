@@ -56,6 +56,7 @@ import { Drawer, DrawerClose, DrawerContent, DrawerDescription, DrawerFooter, Dr
 import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuLink, NavigationMenuList, NavigationMenuTrigger } from '@/components/ui/navigation-menu';
 import { AvatarGroup } from '@/components/ui/avatar-group';
 import { TreeView } from '@/components/ui/tree-view';
+import { ColorTokens, RadiusScale, SpacingScale } from '@/components/ui/token-swatches';
 
 const NAV_ITEMS = [
   { id: 'metricas', label: 'Métricas' },
@@ -69,6 +70,7 @@ const NAV_ITEMS = [
   { id: 'exibicao', label: 'Exibição' },
   { id: 'mais', label: 'Mais' },
   { id: 'blocos', label: 'Blocos grandes' },
+  { id: 'tokens', label: 'Tokens' },
   { id: 'docs', label: 'Documentação' },
   { id: 'formularios', label: 'Formulários' },
   { id: 'faq', label: 'FAQ' },
@@ -783,6 +785,26 @@ export default function App() {
                     <Button variant="outline" size="sm" onClick={() => toast('Convite enviado', { action: { label: 'Desfazer', onClick: () => toast('Desfeito') } })}>Com ação</Button>
                     <Button variant="outline" size="sm" onClick={() => toast.promise(new Promise((r) => setTimeout(r, 1200)), { loading: 'Processando…', success: 'Concluído', error: 'Falhou' })}>Promise</Button>
                   </CardContent>
+                </Card>
+              </div>
+            </div>
+          </Section>
+
+          {/* Tokens */}
+          <Section id="tokens" eyebrow="Design tokens" title="Fundações" description="As variáveis que todo componente consome: cor, raio e espaçamento.">
+            <div className="flex flex-col gap-5">
+              <Card>
+                <CardHeader><CardTitle className="text-base">Cores</CardTitle><CardDescription>Paleta azul-marinho, muda com o tema.</CardDescription></CardHeader>
+                <CardContent><ColorTokens /></CardContent>
+              </Card>
+              <div className="grid gap-5 lg:grid-cols-2">
+                <Card>
+                  <CardHeader><CardTitle className="text-base">Raios</CardTitle><CardDescription>Escala de border-radius.</CardDescription></CardHeader>
+                  <CardContent><RadiusScale /></CardContent>
+                </Card>
+                <Card>
+                  <CardHeader><CardTitle className="text-base">Espaçamento</CardTitle><CardDescription>Escala base de 4px.</CardDescription></CardHeader>
+                  <CardContent><SpacingScale /></CardContent>
                 </Card>
               </div>
             </div>
