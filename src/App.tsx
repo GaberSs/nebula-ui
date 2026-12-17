@@ -58,6 +58,7 @@ import { AvatarGroup } from '@/components/ui/avatar-group';
 import { TreeView } from '@/components/ui/tree-view';
 import { ColorTokens, RadiusScale, SpacingScale } from '@/components/ui/token-swatches';
 import { AccentSwitcher } from '@/components/ui/accent-switcher';
+import { LazyMount } from '@/components/ui/lazy-mount';
 
 const ChartsGrid = lazy(() => import('@/features/charts/ChartsGrid'));
 const DataTable = lazy(() => import('@/features/members/DataTable').then((m) => ({ default: m.DataTable })));
@@ -307,6 +308,7 @@ export default function App() {
 
           {/* Charts */}
           <Section id="graficos" eyebrow="Dados" title="Gráficos" description="Componentes de gráfico reutilizáveis (área, barras, donut) que herdam as cores do tema.">
+            <LazyMount minHeight={360} fallback={<div className="grid gap-5 lg:grid-cols-2"><BlockFallback /><BlockFallback /><BlockFallback /><BlockFallback /></div>}>
             <div className="grid gap-5 lg:grid-cols-2">
               <Suspense fallback={<><BlockFallback /><BlockFallback /><BlockFallback /></>}>
                 <ChartsGrid />
@@ -319,6 +321,7 @@ export default function App() {
                 </CardContent>
               </Card>
             </div>
+            </LazyMount>
           </Section>
 
           {/* Feedback */}
@@ -783,6 +786,7 @@ export default function App() {
               <Card>
                 <CardHeader><CardTitle className="text-base">Kanban</CardTitle><CardDescription>Arraste os cards entre colunas (@dnd-kit).</CardDescription></CardHeader>
                 <CardContent>
+                  <LazyMount minHeight={224} fallback={<BlockFallback className="h-56" />}>
                   <Suspense fallback={<BlockFallback className="h-56" />}>
                   <Kanban
                     columns={[
@@ -800,6 +804,7 @@ export default function App() {
                     ]}
                   />
                   </Suspense>
+                  </LazyMount>
                 </CardContent>
               </Card>
             </div>
@@ -901,9 +906,11 @@ export default function App() {
 
           {/* Data table */}
           <Section id="data" eyebrow="Em ação" title="Data table" description="Busca, ordenação, filtro por status, ações por linha e paginação — com carregamento assíncrono via TanStack Query.">
-            <Suspense fallback={<BlockFallback className="h-96" />}>
-              <DataTable />
-            </Suspense>
+            <LazyMount minHeight={384} fallback={<BlockFallback className="h-96" />}>
+              <Suspense fallback={<BlockFallback className="h-96" />}>
+                <DataTable />
+              </Suspense>
+            </LazyMount>
           </Section>
           </main>
         </div>
