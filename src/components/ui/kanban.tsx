@@ -3,8 +3,11 @@ import {
   DragOverlay,
   PointerSensor,
   closestCorners,
+  pointerWithin,
+  useDroppable,
   useSensor,
   useSensors,
+  type CollisionDetection,
   type DragEndEvent,
   type DragStartEvent,
 } from '@dnd-kit/core';
@@ -56,22 +59,41 @@ function Card({ card, overlay }: { card: KanbanCard; overlay?: boolean }) {
 
 function Column({ column }: { column: KanbanColumn }) {
   const ids = useMemo(() => column.cards.map((c) => c.id), [column.cards]);
+  const { setNodeRef, isOver } = useDroppable({ id: column.id });
   return (
-    <div className="flex w-full flex-col gap-3 rounded-xl border border-border bg-muted/40 p-3">
+    <div
+      ref={setNodeRef}
+      className={cn(
+        'flex w-full flex-col gap-3 rounded-xl border border-border bg-muted/40 p-3 transition-colors',
+        isOver && 'border-primary/50 bg-primary/5',
+      )}
+    >
       <div className="flex items-center justify-between px-1">
         <span className="text-sm font-semibold">{column.title}</span>
         <span className="text-xs text-muted-foreground">{column.cards.length}</span>
       </div>
       <SortableContext items={ids} strategy={verticalListSortingStrategy}>
-        <div className="flex flex-col gap-2">
+        <div className="flex min-h-16 flex-col gap-2">
           {column.cards.map((c) => (
             <Card key={c.id} card={c} />
           ))}
+          {column.cards.length === 0 && (
+            <div className="grid flex-1 place-items-center rounded-lg border border-dashed border-border py-6 text-xs text-muted-foreground">
+              Solte aqui
+            </div>
+          )}
         </div>
       </SortableContext>
     </div>
   );
 }
+
+// Pointer-first collision so dropping onto an empty column is reliably detected;
+// closestCorners is the fallback for the gaps between droppables.
+const collisionDetection: CollisionDetection = (args) => {
+  const hits = pointerWithin(args);
+  return hits.length ? hits : closestCorners(args);
+};
 
 export function Kanban({ columns: initial }: { columns: KanbanColumn[] }) {
   const [columns, setColumns] = useState(initial);
@@ -104,7 +126,7 @@ export function Kanban({ columns: initial }: { columns: KanbanColumn[] }) {
   };
 
   return (
-    <DndContext sensors={sensors} collisionDetection={closestCorners} onDragStart={onDragStart} onDragEnd={onDragEnd}>
+    <DndContext sensors={sensors} collisionDetection={collisionDetection} onDragStart={onDragStart} onDragEnd={onDragEnd}>
       <div className="grid gap-3 sm:grid-cols-3">
         {columns.map((col) => (
           <Column key={col.id} column={col} />
